@@ -7,18 +7,19 @@
 }
 
 .criteriasets-page .criteriaset-row a[data-bs-toggle="collapse"]::before {
-    background-image: url([[pix:core|t/expanded]]);
-    background-repeat: no-repeat;
+    mask-image: url([[pix:core|t/expanded]]);
+    mask-repeat: no-repeat;
+    background-color: var(--mds-text-muted);
     content: '';
     display: inline-flex;
     margin-right: 3px;
-    vertical-align: text-top;
+    vertical-align: center;
     width: 16px;
     height: 16px;
 }
 
 .criteriasets-page .criteriaset-row a[data-bs-toggle="collapse"].collapsed::before {
-    background-image: url([[pix:core|t/collapsed]]);
+    mask-image: url([[pix:core|t/collapsed]]);
 }
 
 .criteriasets-page .criteriaset-row .criteria-data {
