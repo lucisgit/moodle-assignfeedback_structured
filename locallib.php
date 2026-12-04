@@ -373,9 +373,10 @@ class assign_feedback_structured extends assign_feedback_plugin {
      *
      * @param string $name The field name.
      * @param int $gradeid The grade id.
+     * @param int|null $markid The id of the mark record.
      * @return string The text content.
      */
-    public function get_editor_text($name, $gradeid) {
+    public function get_editor_text($name, $gradeid, ?int $markid = null) {
         if (!$criteria = $this->get_criteria()) {
             return '';
         }
@@ -398,9 +399,10 @@ class assign_feedback_structured extends assign_feedback_plugin {
      * @param string $name The field name.
      * @param string $value The text content.
      * @param int $gradeid The grade id.
+     * @param int|null $markid The id of the mark record.
      * @return bool Success status.
      */
-    public function set_editor_text($name, $value, $gradeid) {
+    public function set_editor_text($name, $value, $gradeid, ?int $markid = null) {
         global $DB;
 
         if (!$criteria = $this->get_criteria()) {
@@ -443,9 +445,10 @@ class assign_feedback_structured extends assign_feedback_plugin {
      *
      * @param int $userid The user id in the table this quickgrading element relates to.
      * @param stdClass|null $grade The grade data - may be null if there are no grades for this user (yet).
+     * @param string $colname (Optional) The column name in case we need it to parse marker columns.
      * @return string An html string containing the html form elements required for quickgrading.
      */
-    public function get_quickgrading_html($userid, $grade) {
+    public function get_quickgrading_html($userid, $grade, string $colname = '') {
         if (!$criteria = $this->get_criteria()) {
             return '';
         }
