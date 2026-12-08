@@ -464,6 +464,26 @@ const processCriteriaData = async(criteriaNode) => {
         await populateFields(configData);
         // Set number of repeats to new value.
         repeats.value = configData.length;
+        // Manual bodge to make hideIf work with new fields.
+        const enabledCheckbox = document.querySelector('[name="assignfeedback_structured_enabled"]');
+        const syncVisibility = () => {
+            const isHidden = !enabledCheckbox?.checked;
+            const selector = [
+                '[id^="fitem_id_assignfeedback_structured_critname_"]',
+                '[id^="fitem_id_assignfeedback_structured_critdesc_"]'
+            ].join(', ');
+            document.querySelectorAll(selector).forEach((el) => {
+                if (isHidden) {
+                    el.style.display = 'none';
+                    el.setAttribute('hidden', 'hidden');
+                } else {
+                    el.style.removeProperty('display');
+                    el.removeAttribute('hidden');
+                }
+            });
+        };
+        enabledCheckbox?.addEventListener('change', syncVisibility);
+        syncVisibility();
     } else {
         for (let j = 0; j < critFields; j++) {
             // Clear any existing data.
