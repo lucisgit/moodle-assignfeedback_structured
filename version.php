@@ -25,8 +25,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2025103000;
-$plugin->requires  = 2025041400;
+$plugin->version   = 2026121100;
+$plugin->requires  = 2026100500;
 $plugin->component = 'assignfeedback_structured';
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = 'v5.0.0 (Build: 20251030)';
+$plugin->release   = 'v5.3.0 (Build: 20261211)';

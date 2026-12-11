@@ -35,6 +35,12 @@ the same Moodle site.
 Changelog
 ---------
 
+2026-12-11  v5.3.0
+  * Update plugin styles for Bootstrap 5 and dark mode
+  * Make hideIf work with dynamically added criteria fields
+  * Fix bug exporting feedback for criteria with duplicate names
+  * Address new issues identified by code checker and CI tests
+
 2025-10-30  v5.0.0
   * Modernize JavaScript and use newer core modal module
   * Update templates and JavaScript for Bootstrap 5
@@ -93,14 +99,14 @@ Installing from the Git repository (recommended if you installed Moodle
 from Git):
 
 Follow the instructions at
-https://docs.moodle.org/501/en/Git_for_Administrators#Installing_a_contributed_extension_from_its_Git_repository,
-e.g. for the Moodle 5.1.x code:
+https://docs.moodle.org/503/en/Git_for_Administrators#Installing_a_contributed_extension_from_its_Git_repository,
+e.g. for the Moodle 5.3.x code:
 
     $ cd /path/to/your/moodle/
     $ cd public/mod/assign/feedback/
     $ git clone https://github.com/tonyjbutler/moodle-assignfeedback_structured.git structured
     $ cd structured/
-    $ git checkout -b MOODLE_501_STABLE origin/MOODLE_501_STABLE
+    $ git checkout -b MOODLE_503_STABLE origin/MOODLE_503_STABLE
     $ git branch -d master
     $ cd /path/to/your/moodle/
     $ echo public/mod/assign/feedback/structured/ >> .git/info/exclude
@@ -125,7 +131,7 @@ Updating Moodle
 
 If you installed Moodle and the Structured feedback plugin from Git you
 can run the following commands to update both (see
-https://docs.moodle.org/501/en/Git_for_Administrators#Installing_a_contributed_extension_from_its_Git_repository):
+https://docs.moodle.org/503/en/Git_for_Administrators#Installing_a_contributed_extension_from_its_Git_repository):
 
     $ cd /path/to/your/moodle/
     $ git pull
