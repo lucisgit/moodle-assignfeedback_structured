@@ -949,7 +949,7 @@ class assign_feedback_structured extends assign_feedback_plugin {
             } else if (!empty($feedbackcomments[$key]) && !empty($feedbackcomments[$key]->commenttext)) {
                 $data->{$field} = $feedbackcomments[$key]->commenttext;
                 $data->{$field . 'format'} = $feedbackcomments[$key]->commentformat;
-            } else { // Set it to empty.
+            } else {
                 $data->{$field} = '';
                 $data->{$field . 'format'} = FORMAT_HTML;
             }
